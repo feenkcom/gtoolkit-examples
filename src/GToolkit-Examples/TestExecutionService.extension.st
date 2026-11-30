@@ -9,3 +9,11 @@ TestExecutionService >> isEnabledInUnmanagedExampleRuns [
 
 	^ false
 ]
+
+{ #category : #'*GToolkit-Examples' }
+TestExecutionService class >> serviceDo: aDoBlock ifAbsent: anAbsentBlock [ 
+	^ CurrentExecutionEnvironment value
+		findService: self
+		ifPresent: aDoBlock
+		ifAbsent: anAbsentBlock
+]
