@@ -40,6 +40,16 @@ GtExampleMethodAfterTest >> testFromClassNamedSelector [
 ]
 
 { #category : #tests }
+GtExampleMethodAfterTest >> testFromClassNamedSelectorEqualsFromClassSelector [
+	| fromName fromClass |
+	fromName := GtExampleMethodAfter fromClassNamed: 'GtExampleMethodAfterTest' selector: #testFromClassSelector.
+	fromClass := GtExampleMethodAfter fromClass: GtExampleMethodAfterTest selector: #testFromClassSelector.
+	self assert: fromName equals: fromClass.
+	self assert: fromName hash equals: fromClass hash.
+	self deny: fromName equals: (GtExampleMethodAfter fromClass: GtExampleResolverTest selector: #testFromClassSelector)
+]
+
+{ #category : #tests }
 GtExampleMethodAfterTest >> testFromClassSelector [
 	| exampleMethod |
 	exampleMethod := GtExampleMethodAfter fromClass: GtExampleMethodAfterTest selector: #testFromClassSelector.

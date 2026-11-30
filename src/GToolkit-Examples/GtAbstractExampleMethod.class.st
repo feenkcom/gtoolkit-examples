@@ -46,7 +46,7 @@ GtAbstractExampleMethod class >> isAbstract [
 { #category : #testing }
 GtAbstractExampleMethod >> = anExampleMethod [
 	^ self class = anExampleMethod class 
-		and: [ self methodClassName = anExampleMethod methodClassName 
+		and: [ (self methodClassName sameContentAs: anExampleMethod methodClassName)
 			and: [ self selector = anExampleMethod selector ] ]
 ]
 
