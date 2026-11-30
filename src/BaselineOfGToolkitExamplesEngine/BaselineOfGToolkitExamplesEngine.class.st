@@ -22,5 +22,7 @@ BaselineOfGToolkitExamplesEngine class >> itself [
 BaselineOfGToolkitExamplesEngine >> baseline: spec [
 	<baseline>
 	spec for: #common do: [ 
-		spec package: 'GToolkit-Examples' ].
+		spec baseline: 'BeaconCore'
+				with: [ spec repository: 'github://feenkcom/beacon-st:main/src' ].
+		spec package: 'GToolkit-Examples' with: [ spec requires: #('BeaconCore') ] ].
 ]
