@@ -12,13 +12,6 @@ Class {
 	#category : #'GToolkit-Examples-Core'
 }
 
-{ #category : #accessing }
-GtExampleResultErrorValue >> asGtSimplifiedExampleResultValue [
-
-	^ GtExampleResultSimplifiedErrorValue new description:
-		  self exception printString
-]
-
 { #category : #'api - accessing' }
 GtExampleResultErrorValue >> color [
 
