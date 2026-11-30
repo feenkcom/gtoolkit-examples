@@ -192,14 +192,16 @@ GtRemoveFromSystemTestServiceExamples >> removalIsInReverseRegistrationOrder [
 { #category : #support }
 GtRemoveFromSystemTestServiceExamples >> runManaged: aBlock [
 	"Evaluate aBlock in a managed run with a test environment and clean up at its end.
+	The test environment has no test case that could declare logging with Epicea, so the Epicea monitor is disabled.
 	aBlock receives the test environment"
 
 	| aTestEnvironment |
 	aTestEnvironment := TestExecutionEnvironment new.
-	DefaultExecutionEnvironment
-		beActiveDuring: [ aTestEnvironment
-				beActiveDuring: [ aBlock cull: aTestEnvironment.
-					aTestEnvironment cleanUpAfterTest ] ]
+	EpMonitor
+		disableDuring: [ DefaultExecutionEnvironment
+				beActiveDuring: [ aTestEnvironment
+						beActiveDuring: [ aBlock cull: aTestEnvironment.
+							aTestEnvironment cleanUpAfterTest ] ] ]
 ]
 
 { #category : #support }
