@@ -5,7 +5,7 @@ Class {
 		'exampleResults',
 		'runtimeStatisticsDiffReport'
 	],
-	#category : #'GToolkit-Examples-CommandLine-Report'
+	#category : #'GToolkit-Examples-Testing'
 }
 
 { #category : #accessing }

@@ -6,7 +6,7 @@ Class {
 		'retryCount',
 		'exception'
 	],
-	#category : #'GToolkit-Examples-CommandLine-Report'
+	#category : #'GToolkit-Examples-Testing'
 }
 
 { #category : #accessing }
