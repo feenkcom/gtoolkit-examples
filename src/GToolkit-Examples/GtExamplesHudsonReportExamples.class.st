@@ -8,7 +8,7 @@ I use {{gtClass:GtExamplesHudsonReportWithTemporaryFiles}} so that running a rea
 Class {
 	#name : #GtExamplesHudsonReportExamples,
 	#superclass : #Object,
-	#category : #'GToolkit-Examples-Examples-Report'
+	#category : #'GToolkit-Examples-Testing'
 }
 
 { #category : #'examples - retry' }

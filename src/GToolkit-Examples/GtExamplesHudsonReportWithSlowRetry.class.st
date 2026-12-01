@@ -6,7 +6,7 @@ I exist because {{gtClass:GtExamplesHudsonReportExamples}} must show that this p
 Class {
 	#name : #GtExamplesHudsonReportWithSlowRetry,
 	#superclass : #GtExamplesHudsonReportWithTemporaryFiles,
-	#category : #'GToolkit-Examples-CommandLine-Report'
+	#category : #'GToolkit-Examples-Testing'
 }
 
 { #category : #running }

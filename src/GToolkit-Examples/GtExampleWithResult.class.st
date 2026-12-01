@@ -194,6 +194,22 @@ GtExampleWithResult >> gtInspectorPresentationsIn: composite inContext: aGTInspe
 	self example gtInspectorPresentationsIn: composite inContext: aGTInspector
 ]
 
+{ #category : #ui }
+GtExampleWithResult >> gtLiveFor: aView [
+	<gtView>
+	^ aView explicit
+		title: 'Result';
+		priority: 15;
+		stencil: [ (result returnValue gtViewsFor: GtPhlowEmptyView new)
+				asElementDo: [ :e | 
+					e
+						margin: (BlInsets all: 10);
+						background: Color white;
+						addAptitude: BrShadowAptitude new ] ];
+		actionButtonIcon: BrGlamorousVectorIcons inspect
+			action: [ :b | b phlow spawnObject: result returnValue ]
+]
+
 { #category : #testing }
 GtExampleWithResult >> hasAfter [
 	^ self example hasAfter 
