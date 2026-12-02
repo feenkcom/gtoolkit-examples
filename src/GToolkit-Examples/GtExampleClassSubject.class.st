@@ -44,7 +44,7 @@ GtExampleClassSubject class >> fromMetaClassNamed: aString [
 { #category : #testing }
 GtExampleClassSubject >> = anExampleSubject [
 	^ self class = anExampleSubject class
-		and: [ self theClassName = anExampleSubject theClassName ]
+		and: [ self theClassName sameContentAs: anExampleSubject theClassName ]
 ]
 
 { #category : #private }

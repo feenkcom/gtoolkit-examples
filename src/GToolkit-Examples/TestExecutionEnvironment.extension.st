@@ -8,6 +8,14 @@ TestExecutionEnvironment >> disableServicesForUnmanagedExampleRun [
 		do: [ :each | each isEnabledInUnmanagedExampleRuns ifFalse: [ each disable ] ]
 ]
 
+{ #category : #'*GToolkit-Examples' }
+TestExecutionEnvironment >> findService: aTestExecutionServiceClass ifPresent: aPresentBlock ifAbsent: anAbsentBlock [
+	^ services
+		detect: [ :each | each isKindOf: aTestExecutionServiceClass ]
+		ifFound: aPresentBlock
+		ifNone: anAbsentBlock
+]
+
 { #category : #'*GToolkit-Examples-Core' }
 TestExecutionEnvironment >> hasCompletedTest [
 	^ testCompleted
