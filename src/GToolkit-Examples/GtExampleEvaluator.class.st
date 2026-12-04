@@ -45,12 +45,19 @@ GtExampleEvaluator >> basicProcess: anExample [
 	currentResult := self newResultFor: anExample.
 	anEvaluationContext := anExample evaluationContext.
 
-	GtProcessStackOverflowChecker currentCheckerClass checkDuring:
+	self checkDuring:
 		[ [ currentResult successValue: (self primitiveProcessExample: anExample withEvaluationContext: anEvaluationContext) ] 
 			ensure: [ 
 				self processAfter: anExample withDependencies: dependencies andEvaluationContext: anEvaluationContext ] ].
 	
 	^ currentResult
+]
+
+{ #category : #private }
+GtExampleEvaluator >> checkDuring: aBlock [
+	"Return a result of aBlock evaluation."
+
+	^ GtExampleEvaluationChecker checkDuring: aBlock
 ]
 
 { #category : #accessing }
@@ -127,7 +134,7 @@ GtExampleEvaluator >> result [
 			(self class startMcpServerFor: anException)
 				ifTrue: [ self startMcpServerWith: anException ].
 			result := (self newResultFor: self example)
-					exampleException: (GtSystemUtility freeze: anException) ].
+					exampleException: (GtExampleExceptionReporter freeze: anException) ].
 	^ result
 ]
 
@@ -166,6 +173,6 @@ GtExampleEvaluator >> unmanagedResult [
 			(self class startMcpServerFor: anException)
 				ifTrue: [ self startMcpServerWith: anException ].
 			result := (self newResultFor: self example)
-					exampleException: (GtSystemUtility freeze: anException) ].
+					exampleException: (GtExampleExceptionReporter freeze: anException) ].
 	^ result
 ]

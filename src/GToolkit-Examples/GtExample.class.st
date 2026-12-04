@@ -40,17 +40,14 @@ Class {
 { #category : #accessing }
 GtExample class >> defaultGlobalTimeLimit [
 	<return: #Duration or: nil>
-	^ self
-		gtDo: [ DefaultGlobalTimeLimit ]
-		gemstoneDo: [ SessionTemps current at: #GtExample_defaultGlobalTimeLimit ifAbsent: [] ]
+	<gsCode: '^ SessionTemps current at: #GtExample_defaultGlobalTimeLimit ifAbsent: []'>
+	^ DefaultGlobalTimeLimit
 ]
 
 { #category : #accessing }
 GtExample class >> defaultGlobalTimeLimit: aDurationOrNil [
-
-	self
-		gtDo: [ DefaultGlobalTimeLimit := aDurationOrNil ]
-		gemstoneDo: [ SessionTemps current at: #GtExample_defaultGlobalTimeLimit put: aDurationOrNil ]
+	<gtCode: 'SessionTemps current at: #GtExample_defaultGlobalTimeLimit put: aDurationOrNil'>
+	DefaultGlobalTimeLimit := aDurationOrNil
 ]
 
 { #category : #comparing }
