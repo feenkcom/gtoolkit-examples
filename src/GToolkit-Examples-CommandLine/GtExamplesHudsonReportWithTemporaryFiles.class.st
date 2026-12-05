@@ -14,7 +14,7 @@ Class {
 	#instVars : [
 		'temporaryFilePrefix'
 	],
-	#category : #'GToolkit-Examples-Testing'
+	#category : #'GToolkit-Examples-CommandLine-Report'
 }
 
 { #category : #cleanup }

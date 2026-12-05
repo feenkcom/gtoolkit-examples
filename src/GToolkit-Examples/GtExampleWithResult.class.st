@@ -83,14 +83,6 @@ GtExampleWithResult >> changeArguments: aCollection [
 	
 ]
 
-{ #category : #ui }
-GtExampleWithResult >> color [
-	<return: #Color>
-	^ self result
-		ifNotNil: [ :anExampleResult | anExampleResult color ]
-		ifNil: [ Color fromHexString: #'f0f0f0' ]
-]
-
 { #category : #public }
 GtExampleWithResult >> debug [
 	self result: self example debug
@@ -171,45 +163,6 @@ GtExampleWithResult >> gtExample [
 	^ self
 ]
 
-{ #category : #ui }
-GtExampleWithResult >> gtExampleFor: aView [
-	<gtView>
-	
-	^ aView forward
-		title: 'Example';
-		priority: 10;
-		object: [ example ];
-		view: #gtLiveFor:
-]
-
-{ #category : #ui }
-GtExampleWithResult >> gtInspectorActions [
-	^ super gtInspectorActions addAll: self example gtInspectorActions; yourself
-]
-
-{ #category : #ui }
-GtExampleWithResult >> gtInspectorPresentationsIn: composite inContext: aGTInspector [
-	"we collect all presentations from the wrapped example"
-	super gtInspectorPresentationsIn: composite inContext: aGTInspector.
-	self example gtInspectorPresentationsIn: composite inContext: aGTInspector
-]
-
-{ #category : #ui }
-GtExampleWithResult >> gtLiveFor: aView [
-	<gtView>
-	^ aView explicit
-		title: 'Result';
-		priority: 15;
-		stencil: [ (result returnValue gtViewsFor: GtPhlowEmptyView new)
-				asElementDo: [ :e | 
-					e
-						margin: (BlInsets all: 10);
-						background: Color white;
-						addAptitude: BrShadowAptitude new ] ];
-		actionButtonIcon: BrGlamorousVectorIcons inspect
-			action: [ :b | b phlow spawnObject: result returnValue ]
-]
-
 { #category : #testing }
 GtExampleWithResult >> hasAfter [
 	^ self example hasAfter 
@@ -238,14 +191,6 @@ GtExampleWithResult >> hasResult [
 { #category : #comparing }
 GtExampleWithResult >> hash [
 	^ self class hash bitXor: self example hash
-]
-
-{ #category : #ui }
-GtExampleWithResult >> icon [
-	<return: #Form>
-	^ self result
-		ifNotNil: [ :anExampleResult | anExampleResult icon ]
-		ifNil: [ ThemeIcons current iconNamed: #testNotRun ]
 ]
 
 { #category : #testing }

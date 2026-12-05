@@ -142,60 +142,6 @@ GtExampleGroup >> gtClassesFor: aView [
 ]
 
 { #category : #ui }
-GtExampleGroup >> gtInspectorExamplesIn: composite [
-	<gtInspectorPresentationOrder: 1>
-
-	composite fastTreeTable
-		title: 'Examples (' , self numberOfExamples gtDisplayString , ')';
-		display: [ self examples ];
-		icon: [ :each | each icon ];
-		"sorted: [ :a :b | a statusText < b statusText ];"
-		children: [ :each | self directDependenciesFor: each ];
-		column: 'Status'
-			evaluated: [ :each | '' ]
-			width: 100
-			tags: [ :each | {each statusText} ]
-			sortedBy: [ :a :b | a statusText < b statusText ];
-		column: 'Result'
-			evaluated: [ :each | '' ]
-			width: 120
-			tags: [ :each | {each resultOrErrorName} ]
-			sortedBy: [ :a :b | a resultOrErrorName < b resultOrErrorName ];
-		column: 'Selector' 
-			evaluated: [ :each | each example selector ];
-		column: 'Class'
-			evaluated: [ :each | '' ]
-			tags: [ :each | { 
-				each example methodClass instanceSide name. 
-				each example methodProtocol } ]
-			sortedBy: [ :a :b | 
-				(a example methodClass instanceSide name 
-				<= b example methodClass instanceSide name) and: [ 
-					a example methodProtocol <= b example methodProtocol ] ];
-		enableFilter: [ :example :pattern | 
-			self matchesExampleWithResult: example withPattern: pattern ];
-		selectionAct: [ :list | 
-			list rawSelection run.
-			list update.
-			(list pane port: #toSelect) value: list rawSelection result returnValue ]
-			on: $r
-			entitled: 'Run';
-		selectionAct: [ :list | 
-			list rawSelection debug.
-			list update ]
-			on: $D
-			entitled: 'Debug';
-		send: [ :each | 
-			(each isKindOf: GtExampleWithResult)
-				ifTrue: [ each example ]
-				ifFalse: [ each ] ];
-		act: [ :v | self runAll.  v update ]
-			icon: (Smalltalk ui iconNamed: #testGreen)
-			entitled: 'Run All'.
-
-]
-
-{ #category : #ui }
 GtExampleGroup >> gtItemsFor: aView [
 	"GtExampleGroup marks itself as a collection (see #isCollection), so needs to be able to display its items for other objects that want to forward the view"
 

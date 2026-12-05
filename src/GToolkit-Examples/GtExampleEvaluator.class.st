@@ -45,12 +45,19 @@ GtExampleEvaluator >> basicProcess: anExample [
 	currentResult := self newResultFor: anExample.
 	anEvaluationContext := anExample evaluationContext.
 
-	GtProcessStackOverflowChecker currentCheckerClass checkDuring:
+	self checkDuring:
 		[ [ currentResult successValue: (self primitiveProcessExample: anExample withEvaluationContext: anEvaluationContext) ] 
 			ensure: [ 
 				self processAfter: anExample withDependencies: dependencies andEvaluationContext: anEvaluationContext ] ].
 	
 	^ currentResult
+]
+
+{ #category : #private }
+GtExampleEvaluator >> checkDuring: aBlock [
+	"Return a result of aBlock evaluation."
+
+	^ GtExampleEvaluationChecker checkDuring: aBlock
 ]
 
 { #category : #accessing }
@@ -127,7 +134,7 @@ GtExampleEvaluator >> result [
 			(self class startMcpServerFor: anException)
 				ifTrue: [ self startMcpServerWith: anException ].
 			result := (self newResultFor: self example)
-					exampleException: (GtSystemUtility freeze: anException) ].
+					exampleException: (GtExampleExceptionReporter freeze: anException) ].
 	^ result
 ]
 
@@ -144,36 +151,6 @@ GtExampleEvaluator >> runUnmanaged [
 	<gsCode: '^ self value'>
 
 	^ CurrentExecutionEnvironment runUnmanagedExampleEvaluator: self
-]
-
-{ #category : #private }
-GtExampleEvaluator >> startMcpServerWith: anException [
-	| onDemandServer semaphore debugInfo message |
-
-	onDemandServer := GtLOnDemandMcpServer instance.
-	semaphore := Semaphore new.
-	debugInfo := {
-		'exception' -> anException.
-		'evaluator' -> self.
-		'holdingSemaphore' -> semaphore.
-		} asDictionary.
-	onDemandServer objectStorage
-		addNewObject: debugInfo reason:
-			(GtLStoredObjectStringReason text: 'example_', self example checkName asString).
-	message := String streamContents: [ :stream |
-		stream
-			<< 'MCP server available on port: ';
-			print: onDemandServer port;
-			<< ', running: ';
-			print: onDemandServer isRunning;
-			<< ' on: ';
-			print: anException printString. ].
-	Stdio stdout
-		<< message;
-		lf;
-		flush.
-	StringSignal emit: message.
-	semaphore wait.
 ]
 
 { #category : #accessing }
@@ -196,6 +173,6 @@ GtExampleEvaluator >> unmanagedResult [
 			(self class startMcpServerFor: anException)
 				ifTrue: [ self startMcpServerWith: anException ].
 			result := (self newResultFor: self example)
-					exampleException: (GtSystemUtility freeze: anException) ].
+					exampleException: (GtExampleExceptionReporter freeze: anException) ].
 	^ result
 ]

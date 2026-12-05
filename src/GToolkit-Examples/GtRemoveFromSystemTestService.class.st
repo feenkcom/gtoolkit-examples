@@ -92,7 +92,7 @@ GtRemoveFromSystemTestService >> cleanUpAfterTest [
 						on: Error
 						do: [ :anError | 
 							each isAlreadyRemoved
-								ifFalse: [ GtSystemUtility reportCatchedException: anError named: 'Remove from system' ].
+								ifFalse: [ GtExampleExceptionReporter reportCatchedException: anError named: 'Remove from system' ].
 							anError return ] ] ]
 ]
 
