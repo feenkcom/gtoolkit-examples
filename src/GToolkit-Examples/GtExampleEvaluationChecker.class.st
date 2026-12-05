@@ -68,7 +68,7 @@ GtExampleEvaluationChecker class >> cleanUp: aggressive [
 
 { #category : #accessing }
 GtExampleEvaluationChecker class >> current [
-	current ifNil: [ current := self pickChecker ]
+	^ current ifNil: [ current := self pickChecker ]
 ]
 
 { #category : #private }
