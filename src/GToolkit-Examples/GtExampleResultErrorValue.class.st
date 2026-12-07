@@ -15,7 +15,7 @@ Class {
 { #category : #'api - accessing' }
 GtExampleResultErrorValue >> color [
 
-	^ Color fromHexString: #ff7875
+	^ BlTheme default status errorBackgroundColor
 ]
 
 { #category : #accessing }

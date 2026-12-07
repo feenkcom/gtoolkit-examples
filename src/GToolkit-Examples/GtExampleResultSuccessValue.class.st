@@ -15,7 +15,7 @@ Class {
 { #category : #'api - accessing' }
 GtExampleResultSuccessValue >> color [
 
-	^ Color fromHexString: #'95de64'
+	^ BlTheme default status successBackgroundColor
 ]
 
 { #category : #'api - accessing' }
