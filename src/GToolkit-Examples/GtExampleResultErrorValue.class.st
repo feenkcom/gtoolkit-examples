@@ -12,12 +12,6 @@ Class {
 	#category : #'GToolkit-Examples-Core'
 }
 
-{ #category : #'api - accessing' }
-GtExampleResultErrorValue >> color [
-
-	^ BlTheme default status errorBackgroundColor
-]
-
 { #category : #accessing }
 GtExampleResultErrorValue >> exception [
 

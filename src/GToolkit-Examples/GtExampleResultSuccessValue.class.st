@@ -13,12 +13,6 @@ Class {
 }
 
 { #category : #'api - accessing' }
-GtExampleResultSuccessValue >> color [
-
-	^ BlTheme default status successBackgroundColor
-]
-
-{ #category : #'api - accessing' }
 GtExampleResultSuccessValue >> iconForm [
 
 	^ ThemeIcons current iconNamed: #testGreen
