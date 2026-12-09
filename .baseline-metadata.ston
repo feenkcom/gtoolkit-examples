@@ -1,7 +1,7 @@
 {
 	"repositories" : {
 		"github://feenkcom/beacon-st/src" : "v0.5.130",
-		"github://feenkcom/gtoolkit-utility/src" : "v0.9.81",
+		"github://feenkcom/gtoolkit-utility/src" : "v0.9.82",
 		"github://feenkcom/XML-XMLParser/src" : "v0.6.5"
 	}
 }
