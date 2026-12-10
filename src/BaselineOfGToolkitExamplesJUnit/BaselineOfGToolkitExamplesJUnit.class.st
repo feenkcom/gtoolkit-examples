@@ -16,13 +16,13 @@ BaselineOfGToolkitExamplesJUnit >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'GToolkitExamples' with: [
-				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.159/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.160/src' ].
 		spec
 			baseline: 'XMLParserForGlamorousToolkit' with: [
 				spec repository: 'github://feenkcom/XML-XMLParser:v0.6.5/src' ].
 		spec
 			baseline: 'GToolkitBasicUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.82/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.83/src' ].
 
 		spec package: 'GToolkit-Examples-JUnit' with: [
 			spec requires: #(#GToolkitExamples #XMLParserForGlamorousToolkit #GToolkitBasicUtility) ].
