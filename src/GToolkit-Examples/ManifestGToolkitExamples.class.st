@@ -12,3 +12,9 @@ Class {
 { #category : #'meta-data' }
 ManifestGToolkitExamples class >> description [ ^ 'I contain the code implementation of the Gtoolkit Examples engine.'
 ]
+
+{ #category : #accessing }
+ManifestGToolkitExamples class >> mustNotDependOn [
+	^ {'Bloc'.
+		'Brick'}
+]
