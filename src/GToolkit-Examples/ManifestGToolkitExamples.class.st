@@ -18,3 +18,42 @@ ManifestGToolkitExamples class >> mustNotDependOn [
 	^ {'Bloc'.
 		'Brick'}
 ]
+
+{ #category : #dependencies }
+ManifestGToolkitExamples class >> mustOnlyDependOn [
+	^ {
+		'AST-Core'.
+		'Announcements-Core'.
+		'Collections-Sequenceable'.
+		'Collections-Strings'.
+		'Collections-Unordered'.
+		'Collections-Weak'.
+		'Colors'.
+		'Debugging-Utils'.
+		'Epicea'.
+		'FileSystem-Core'.
+		'FileSystem-Memory'.
+		'Graphics-Display Objects'.
+		'Iceberg'.
+		'Kernel'.
+		'Kernel-CodeModel'.
+		'Network-Kernel'.
+		'Network-MIME'.
+		'Network-UUID'.
+		'Polymorph-Widgets'.
+		'Refactoring-Core'.
+		'Refactoring-Environment'.
+		'STON-Core'.
+		'SUnit-Core'.
+		'System-Announcements'.
+		'System-Support'.
+		'Transcript-NonInteractive'.
+		'Zinc-HTTP'.
+		'Zinc-Resource-Meta-Core'.
+	}
+]
+
+{ #category : #testing }
+ManifestGToolkitExamples class >> shouldValidateBaseline [
+	^ true
+]
