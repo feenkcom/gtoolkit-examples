@@ -16,7 +16,7 @@ BaselineOfGToolkitExamplesJUnit >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'GToolkitExamples' with: [
-				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.161/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.162/src' ].
 		spec
 			baseline: 'XMLParserForGlamorousToolkit' with: [
 				spec repository: 'github://feenkcom/XML-XMLParser:v0.6.5/src' ].
