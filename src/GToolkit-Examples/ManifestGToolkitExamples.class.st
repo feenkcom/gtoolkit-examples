@@ -21,8 +21,7 @@ ManifestGToolkitExamples class >> mustNotDependOn [
 
 { #category : #dependencies }
 ManifestGToolkitExamples class >> mustOnlyDependOn [
-	^ {
-		'AST-Core'.
+	^ {'AST-Core'.
 		'Announcements-Core'.
 		'Collections-Sequenceable'.
 		'Collections-Strings'.
@@ -37,20 +36,15 @@ ManifestGToolkitExamples class >> mustOnlyDependOn [
 		'Iceberg'.
 		'Kernel'.
 		'Kernel-CodeModel'.
-		'Network-Kernel'.
 		'Network-MIME'.
 		'Network-UUID'.
 		'Polymorph-Widgets'.
 		'Refactoring-Core'.
 		'Refactoring-Environment'.
-		'STON-Core'.
 		'SUnit-Core'.
 		'System-Announcements'.
 		'System-Support'.
-		'Transcript-NonInteractive'.
-		'Zinc-HTTP'.
-		'Zinc-Resource-Meta-Core'.
-	}
+		'Transcript-NonInteractive'}
 ]
 
 { #category : #testing }
