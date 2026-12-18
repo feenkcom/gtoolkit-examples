@@ -33,13 +33,11 @@ ManifestGToolkitExamples class >> mustOnlyDependOn [
 		'FileSystem-Core'.
 		'FileSystem-Memory'.
 		'Graphics-Display Objects'.
-		'Iceberg'.
 		'Kernel'.
 		'Kernel-CodeModel'.
 		'Network-MIME'.
 		'Network-UUID'.
 		'Polymorph-Widgets'.
-		'Refactoring-Core'.
 		'Refactoring-Environment'.
 		'SUnit-Core'.
 		'System-Announcements'.

@@ -12,7 +12,7 @@ Class {
 		'classes',
 		'examples'
 	],
-	#category : #'GToolkit-Examples-Utilities'
+	#category : #'GToolkit-Examples-ReturnPragmas'
 }
 
 { #category : #'instance creation' }
