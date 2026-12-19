@@ -6,9 +6,12 @@ Class {
 
 { #category : #dependencies }
 ManifestGToolkitExamplesReturnPragmas class >> mustOnlyDependOn [
-	^ {'Iceberg'.
+	^ {
+		'GToolkit-Examples'.
+		'Iceberg'.
 		'Kernel'.
-		'Refactoring-Core'}
+		'Refactoring-Core'.
+	}
 ]
 
 { #category : #testing }
