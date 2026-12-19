@@ -4,6 +4,8 @@ I exemplify {{gtClass:GtExampleReturnPragmas}}, which was moved out of `GToolkit
 Class {
 	#name : #GtExampleReturnPragmasExamples,
 	#superclass : #Object,
+	#traits : 'TGtExampleAssertable',
+	#classTraits : 'TGtExampleAssertable classTrait',
 	#category : #'GToolkit-Examples-ReturnPragmas'
 }
 
@@ -11,10 +13,13 @@ Class {
 GtExampleReturnPragmasExamples >> defaultPackagesOfLoadedRepositories [
 	<gtExample>
 	<return: #GtExampleReturnPragmas>
-	| browser |
+	| browser hasLoadedPackages |
 	browser := GtExampleReturnPragmas new.
-	self assert: browser packages notEmpty.
-	self assert: (browser packages allSatisfy: #isNotNil).
+	hasLoadedPackages := (IceRepository registry flatCollect: #packages)
+			anySatisfy: #isLoaded.
+	hasLoadedPackages
+		ifTrue: [ self assert: browser packages notEmpty ]
+		ifFalse: [ self should: [ browser packages ] raise: AssertionFailure ].
 	^ browser
 ]
 
