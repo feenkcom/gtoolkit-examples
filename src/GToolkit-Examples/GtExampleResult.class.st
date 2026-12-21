@@ -117,19 +117,6 @@ GtExampleResult >> exampleException: anException [
 				(GtExampleResultErrorValue new exception: anException) ]
 ]
 
-{ #category : #'private - serialization' }
-GtExampleResult >> exampleSton [
-
-	^ STON toString: example
-]
-
-{ #category : #'private - serialization' }
-GtExampleResult >> exampleSton: aString [
-
-	example := STON fromString: aString.
-
-]
-
 { #category : #ui }
 GtExampleResult >> gtDisplayOn: aStream [
 
