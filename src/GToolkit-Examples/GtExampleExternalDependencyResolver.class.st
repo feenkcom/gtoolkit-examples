@@ -11,9 +11,7 @@ Class {
 
 { #category : #testing }
 GtExampleExternalDependencyResolver >> appliesTo: anASTNode [
-
-	((anASTNode isKindOf: RBVariableNode)
-		and: [ anASTNode isGlobal and: [ Smalltalk hasClassNamed: anASTNode name ] ])
+	(anASTNode isGlobalVariable and: [ Smalltalk hasClassNamed: anASTNode name ])
 		ifFalse: [ ^ false ].
 	^ anASTNode parent notNil
 		and: [ anASTNode parent isMessage
