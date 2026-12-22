@@ -21,7 +21,8 @@ ManifestGToolkitExamples class >> mustNotDependOn [
 
 { #category : #dependencies }
 ManifestGToolkitExamples class >> mustOnlyDependOn [
-	^ {'AST-Core'.
+	^ {
+		'AST-Core'.
 		'Announcements-Core'.
 		'Collections-Sequenceable'.
 		'Collections-Strings'.
@@ -30,19 +31,16 @@ ManifestGToolkitExamples class >> mustOnlyDependOn [
 		'Colors'.
 		'Debugging-Utils'.
 		'Epicea'.
-		'FileSystem-Core'.
-		'FileSystem-Memory'.
-		'Graphics-Display Objects'.
 		'Kernel'.
 		'Kernel-CodeModel'.
-		'Network-MIME'.
 		'Network-UUID'.
 		'Polymorph-Widgets'.
 		'Refactoring-Environment'.
 		'SUnit-Core'.
 		'System-Announcements'.
 		'System-Support'.
-		'Transcript-NonInteractive'}
+		'Transcript-NonInteractive'.
+	}
 ]
 
 { #category : #testing }
