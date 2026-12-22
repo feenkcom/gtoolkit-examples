@@ -16,7 +16,7 @@ GtRemoveFromSystemTestServiceExamples >> alreadyRemovedMethodAndTagAreSkipped [
 	aPackageName := self temporaryName.
 	aClassName := self temporaryName.
 	self
-		runManaged: [ aPackage := PackageOrganizer default ensurePackage: aPackageName.
+		runManaged: [ aPackage := Smalltalk packageOrganizer ensurePackage: aPackageName.
 			aTag := aPackage ensureTag: 'Tag'.
 			aClass := (Object << aClassName)
 					package: aPackageName;
@@ -31,7 +31,7 @@ GtRemoveFromSystemTestServiceExamples >> alreadyRemovedMethodAndTagAreSkipped [
 			aTag removeFromSystem ].
 
 	self assert: (Smalltalk globals includesKey: aClassName) not.
-	self assert: (PackageOrganizer default includesPackageNamed: aPackageName) not.
+	self assert: (Smalltalk packageOrganizer includesPackageNamed: aPackageName) not.
 	^ aPackageName
 ]
 
@@ -49,7 +49,7 @@ GtRemoveFromSystemTestServiceExamples >> alreadyRemovedObjectsAreSkippedSilently
 					package: aPackageName;
 					install.
 			GtRemoveFromSystemTestService
-				registerPackage: (PackageOrganizer default packageNamed: aPackageName).
+				registerPackage: (Smalltalk packageOrganizer packageNamed: aPackageName).
 			GtRemoveFromSystemTestService registerClass: aClass.
 			GtRemoveFromSystemTestService
 				register: 1
@@ -59,7 +59,7 @@ GtRemoveFromSystemTestServiceExamples >> alreadyRemovedObjectsAreSkippedSilently
 
 	self assert: aLog isEmpty.
 	self assert: (Smalltalk globals includesKey: aClassName) not.
-	self assert: (PackageOrganizer default includesPackageNamed: aPackageName) not.
+	self assert: (Smalltalk packageOrganizer includesPackageNamed: aPackageName) not.
 	^ aLog
 ]
 
@@ -135,7 +135,7 @@ GtRemoveFromSystemTestServiceExamples >> managedRunRemovesDirectObjects [
 		runManaged: [ aClass := (Object << aClassName)
 					package: aPackageName;
 					install.
-			aPackage := PackageOrganizer default packageNamed: aPackageName.
+			aPackage := Smalltalk packageOrganizer packageNamed: aPackageName.
 			aClass compile: 'one ^ 1'.
 			aMethod := aClass >> #one.
 			GtRemoveFromSystemTestService registerPackage: aPackage.
@@ -143,10 +143,10 @@ GtRemoveFromSystemTestServiceExamples >> managedRunRemovesDirectObjects [
 			GtRemoveFromSystemTestService registerMethod: aMethod.
 
 			self assert: (Smalltalk globals includesKey: aClassName).
-			self assert: (PackageOrganizer default includesPackageNamed: aPackageName) ].
+			self assert: (Smalltalk packageOrganizer includesPackageNamed: aPackageName) ].
 
 	self assert: (Smalltalk globals includesKey: aClassName) not.
-	self assert: (PackageOrganizer default includesPackageNamed: aPackageName) not.
+	self assert: (Smalltalk packageOrganizer includesPackageNamed: aPackageName) not.
 	^ aClassName
 ]
 
@@ -158,7 +158,7 @@ GtRemoveFromSystemTestServiceExamples >> managedRunRemovesPackageTag [
 	| aPackageName aPackage aTag |
 	aPackageName := self temporaryName.
 	self
-		runManaged: [ aPackage := PackageOrganizer default ensurePackage: aPackageName.
+		runManaged: [ aPackage := Smalltalk packageOrganizer ensurePackage: aPackageName.
 			aTag := aPackage ensureTag: 'Tag'.
 			GtRemoveFromSystemTestService registerPackage: aPackage.
 			GtRemoveFromSystemTestService registerPackageTag: aTag.
@@ -166,7 +166,7 @@ GtRemoveFromSystemTestServiceExamples >> managedRunRemovesPackageTag [
 			self assert: (aPackage tags includes: aTag) ].
 
 	self assert: (aPackage tags includes: aTag) not.
-	self assert: (PackageOrganizer default includesPackageNamed: aPackageName) not.
+	self assert: (Smalltalk packageOrganizer includesPackageNamed: aPackageName) not.
 	^ aPackageName
 ]
 
