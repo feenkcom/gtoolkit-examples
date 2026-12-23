@@ -22,7 +22,6 @@ ManifestGToolkitExamples class >> mustNotDependOn [
 { #category : #dependencies }
 ManifestGToolkitExamples class >> mustOnlyDependOn [
 	^ {
-		'AST-Core'.
 		'Announcements-Core'.
 		'Collections-Sequenceable'.
 		'Collections-Strings'.
