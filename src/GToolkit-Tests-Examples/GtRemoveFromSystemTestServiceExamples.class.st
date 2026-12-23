@@ -4,7 +4,7 @@ I am examples of {{gtClass:GtRemoveFromSystemTestService}}.
 Class {
 	#name : #GtRemoveFromSystemTestServiceExamples,
 	#superclass : #Object,
-	#category : #'GToolkit-Examples-Execution Services'
+	#category : #'GToolkit-Tests-Examples-Execution Services'
 }
 
 { #category : #examples }

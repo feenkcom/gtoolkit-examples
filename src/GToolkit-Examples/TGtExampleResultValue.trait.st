@@ -8,14 +8,6 @@ Trait {
 	#category : #'GToolkit-Examples-Core'
 }
 
-{ #category : #'api - accessing' }
-TGtExampleResultValue >> color [
-
-	"Return a color that represents a result value, e.g., green, yellow, or red color"
-
-	^ Color fromHexString: #f0f0f0
-]
-
 { #category : #ui }
 TGtExampleResultValue >> gtLiveFor: aView [
 	<gtView>
