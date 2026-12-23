@@ -12,12 +12,6 @@ Class {
 	#category : #'GToolkit-Examples-Core'
 }
 
-{ #category : #'api - accessing' }
-GtExampleResultSuccessValue >> iconForm [
-
-	^ ThemeIcons current iconNamed: #testGreen
-]
-
 { #category : #'api - testing' }
 GtExampleResultSuccessValue >> isSuccess [
 

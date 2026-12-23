@@ -9,7 +9,7 @@ Class {
 
 { #category : #testing }
 GtRemoveFromSystemPackageAdaptor >> isAlreadyRemoved [
-	^ (PackageOrganizer default packageNamed: target name ifAbsent: [ nil ])
+	^ (Smalltalk packageOrganizer packageNamed: target name ifAbsent: [ nil ])
 		~~ target
 ]
 

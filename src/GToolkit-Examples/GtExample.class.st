@@ -21,7 +21,6 @@ Class {
 		'selector',
 		'label',
 		'description',
-		'form',
 		'exceptions',
 		'subjects',
 		'children',
@@ -213,16 +212,6 @@ GtExample >> exists [
 	^ self methodClass includesSelector: self selector
 ]
 
-{ #category : #private }
-GtExample >> form [
-	form
-]
-
-{ #category : #private }
-GtExample >> form: anIcon [
-	form := anIcon
-]
-
 { #category : #printing }
 GtExample >> gtDisplayOn: aStream [
 	
@@ -335,79 +324,6 @@ GtExample >> hasValidReceiverClass [
 GtExample >> hash [
 	^ ((self class hash * 3 bitXor: self receiverClass hash * 5)
 		bitXor: self methodClass hash * 7) bitXor: self selector hash * 13
-]
-
-{ #category : #accessing }
-GtExample >> icon [
-	^ form ifNotNil: [ form form ]
-]
-
-{ #category : #'PRAGMA-SELECTORS' }
-GtExample >> icon: aSelector [
-	<gtExamplePragma>
-	<description: 'Attach an icon to this example. The selector must be implemented by the currently active theme'>
-
-	self iconThemeSelector: aSelector
-]
-
-{ #category : #'PRAGMA-SELECTORS' }
-GtExample >> iconBase64: aString [
-	<gtExamplePragma>
-	<description: 'Attach an icon to this example. The icon form is described by the given base64-encoded string'>
-	
-	form := GtExampleFormIcon fromBase64String: aString
-]
-
-{ #category : #'PRAGMA-SELECTORS' }
-GtExample >> iconBytes: aByteArray [
-	<gtExamplePragma>
-	<description: 'Attach an icon to this example. The icon form is described by the given byte-array'>
-	
-	form := GtExampleFormIcon fromByteArray: aByteArray
-]
-
-{ #category : #'PRAGMA-SELECTORS' }
-GtExample >> iconClass: aClassOrClassName selector: aSelector [
-	<gtExamplePragma>
-	<description: 'Attach an icon to this example. The method described by the given class and selector must return an icon form'>
-	
-	form := self methodResolverClass resolve: GtExampleMethodIcon example: self className: aClassOrClassName meta: false selector: aSelector
-]
-
-{ #category : #'PRAGMA-SELECTORS' }
-GtExample >> iconMetaClass: aClassOrClassName selector: aSelector [
-	<gtExamplePragma>
-	<description: 'Attach an icon to this example. The method described by the given meta-class and selector must return an icon form'>
-	
-	form := self methodResolverClass resolve: GtExampleMethodIcon example: self className: aClassOrClassName meta: true selector: aSelector
-]
-
-{ #category : #'PRAGMA-SELECTORS' }
-GtExample >> iconSelector: aSelector [
-	<gtExamplePragma>
-	<description: 'Attach an icon to this example. The selector must return an icon form'>
-	
-	form := (self methodResolverClass resolve: GtExampleMethodIcon example: self selector: aSelector)
-		converter: #convertFromByteArray:;
-		yourself
-]
-
-{ #category : #'PRAGMA-SELECTORS' }
-GtExample >> iconSelectorBase64: aSelector [
-	<gtExamplePragma>
-	<description: 'Attach an icon to this example. The icon form is described by the base64 string returned by the given selector'>
-	
-	form := (self methodResolverClass resolve: GtExampleMethodIcon example: self selector: aSelector)
-		converter: #convertFromBase64String:;
-		yourself
-]
-
-{ #category : #'PRAGMA-SELECTORS' }
-GtExample >> iconThemeSelector: aSelector [
-	<gtExamplePragma>
-	<description: 'Attach an icon to this example. The selector must be implemented by the currently active theme'>
-	
-	form := GtExampleThemeIcon fromSelector: aSelector
 ]
 
 { #category : #testing }

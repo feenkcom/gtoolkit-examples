@@ -27,15 +27,6 @@ TGtExampleResultValue >> gtLiveFor: aView [
 		view: #gtLiveFor:
 ]
 
-{ #category : #'api - accessing' }
-TGtExampleResultValue >> iconForm [
-
-	"Return a Form that represents a result value, e.g., green, yellow, or red color"
-
-	<return: #Form>
-	^ ThemeIcons current iconNamed: #testNotRun
-]
-
 { #category : #'api - testing' }
 TGtExampleResultValue >> isError [
 
