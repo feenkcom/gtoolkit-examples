@@ -34,7 +34,6 @@ ManifestGToolkitExamples class >> mustOnlyDependOn [
 		'Kernel'.
 		'Kernel-CodeModel'.
 		'Network-UUID'.
-		'Polymorph-Widgets'.
 		'Refactoring-Environment'.
 		'SUnit-Core'.
 		'System-Announcements'.

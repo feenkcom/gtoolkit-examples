@@ -175,13 +175,6 @@ GtExampleResult >> hasProblems [
 		or: [ self hasException ]
 ]
 
-{ #category : #ui }
-GtExampleResult >> icon [
-
-	<return: #Form>
-	^ returnValue iconForm
-]
-
 { #category : #initialization }
 GtExampleResult >> initialize [
 

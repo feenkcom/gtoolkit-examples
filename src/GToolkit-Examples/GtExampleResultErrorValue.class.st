@@ -28,12 +28,6 @@ GtExampleResultErrorValue >> exception: anException [
 	exception := anException
 ]
 
-{ #category : #'api - accessing' }
-GtExampleResultErrorValue >> iconForm [
-
-	^ ThemeIcons current iconNamed: #testRed
-]
-
 { #category : #'api - testing' }
 GtExampleResultErrorValue >> isError [
 

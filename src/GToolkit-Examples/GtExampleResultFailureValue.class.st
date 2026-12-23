@@ -28,12 +28,6 @@ GtExampleResultFailureValue >> failure: anException [
 	failure := anException
 ]
 
-{ #category : #'api - accessing' }
-GtExampleResultFailureValue >> iconForm [
-
-	^ ThemeIcons current iconNamed: #testYellow
-]
-
 { #category : #'api - testing' }
 GtExampleResultFailureValue >> isFailure [
 
