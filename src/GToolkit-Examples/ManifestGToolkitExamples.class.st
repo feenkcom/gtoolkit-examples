@@ -27,12 +27,9 @@ ManifestGToolkitExamples class >> mustOnlyDependOn [
 		'Collections-Strings'.
 		'Collections-Unordered'.
 		'Collections-Weak'.
-		'Colors'.
 		'Debugging-Utils'.
-		'Epicea'.
 		'Kernel'.
 		'Kernel-CodeModel'.
-		'Network-UUID'.
 		'Refactoring-Environment'.
 		'SUnit-Core'.
 		'System-Announcements'.
