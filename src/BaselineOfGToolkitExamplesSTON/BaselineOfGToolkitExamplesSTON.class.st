@@ -13,7 +13,7 @@ BaselineOfGToolkitExamplesSTON >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'GToolkitExamplesEngine' with: [
-				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.167/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.168/src' ].
 
 		spec package: 'GToolkit-Examples-STON' with: [
 			spec requires: #(#GToolkitExamplesEngine) ].

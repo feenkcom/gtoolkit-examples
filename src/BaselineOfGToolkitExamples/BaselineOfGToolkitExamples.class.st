@@ -26,10 +26,10 @@ BaselineOfGToolkitExamples >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'GToolkitExamplesEngine' with: [
-				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.167/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.168/src' ].
 		spec
 			baseline: 'GToolkitExamplesReturnPragmas' with: [
-				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.167/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.168/src' ].
 
 		spec package: 'GToolkit-Examples-Dummies' with: [
 			spec requires: #(#GToolkitExamplesEngine) ].
